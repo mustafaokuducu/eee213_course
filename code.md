@@ -4,6 +4,8 @@
 ```
 pip install -r requirements.txt
 python lab/w09.py
+python lab/w10_poly.py
+python code/numerical.py
 ```
 
 ## Sources

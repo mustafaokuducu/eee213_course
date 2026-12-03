@@ -44,6 +44,51 @@ The residuals f1 and f2 are in A: they are the current that is not yet balanced 
 
 Every entry has the unit A/V (siemens).
 
-*Sections 3–6 (method, results, verification, interpretation) follow in Week 11.*
+## 3. Method
+
+- **Algorithm:** Newton's method for a system. At each step solve J·Δx = −f with `np.linalg.solve`, then x ← x + Δx, where x = (V1, V2).
+- **Starting value:** x0 = (0.7, 0.6) V, a typical forward voltage of a silicon diode.
+- **Convergence criterion:** stop when max|f_i| < 10⁻¹⁰ A **and** ‖Δx‖ < 10⁻¹⁰ V; stop with a reported failure after 50 iterations.
+
+Script: `code/numerical.py` — run with `python code/numerical.py` from the repository folder. Full output: [`code/numerical_output.txt`](code/numerical_output.txt).
+
+## 4. Results
+
+Newton iteration table, as printed by the script:
+
+| k | V1 (V) | V2 (V) | max\|f\| (A) | ‖Δx‖ (V) |
+|---|---|---|---|---|
+| 0 | 0.7000000000 | 0.6000000000 | 1.56e-03 | – |
+| 1 | 0.6930410882 | 0.5951758223 | 1.91e-04 | 8.47e-03 |
+| 2 | 0.6919273989 | 0.5945414415 | 4.03e-06 | 1.28e-03 |
+| 3 | 0.6919029384 | 0.5945300586 | 1.89e-09 | 2.70e-05 |
+| 4 | 0.6919029269 | 0.5945300542 | 4.20e-16 | 1.23e-08 |
+| 5 | 0.6919029269 | 0.5945300542 | 3.70e-18 | 2.66e-15 |
+
+**Result:** V1 = 0.691903 V, V2 = 0.594530 V after 5 iterations. Current in R1 = 4.3081 mA, current in R2 = 0.0974 mA.
+
+![Newton convergence](figures/newton_convergence.png)
+
+*Figure 1. Largest residual max|f| (A, log scale) against Newton iteration k for the two-diode circuit, starting from (0.7, 0.6) V. The residual falls from 1.6 × 10⁻³ A to 4 × 10⁻¹⁶ A in 4 iterations, and from iteration 2 the exponent roughly doubles each step: quadratic convergence.*
+
+## 5. Verification
+
+**Finite-difference check** at x0 = (0.7, 0.6) V with h = 10⁻⁶ V: the largest difference between the hand-derived Jacobian and the finite-difference Jacobian is **4.31 × 10⁻⁶ A/V**, of the order of h, so every Jacobian entry is confirmed (a wrong entry would give a difference of order 10⁻³ A/V or more).
+
+**Independent check: bisection on a reduced equation.** KCL at node 2 gives V1 = V2 + R2·I_S·(exp(V2/(n·V_T)) − 1). Substituting into KCL at node 1 leaves one equation g(V2) = 0 in one unknown, solved by bisection on [0, 0.7] V. Bisection uses no Jacobian and no Newton step.
+
+| Method | V1 (V) | V2 (V) |
+|---|---|---|
+| Newton | 0.691903 | 0.594530 |
+| Bisection | 0.691903 | 0.594530 |
+| Difference | 1.9 × 10⁻¹³ V | 4.0 × 10⁻¹⁴ V |
+
+KCL at node 1 with the Newton result: I(R1) − I(D1) − I(D2) = 3.7 × 10⁻¹⁸ A.
+
+## 6. Interpretation
+
+**Physical meaning.** Diode D1 holds node 1 at 0.69 V, the usual forward voltage of a silicon junction. Of the 4.31 mA that flows through R1, 4.21 mA goes through D1 and only 0.097 mA reaches R2 and D2. D2 therefore sits about 0.1 V lower, at 0.59 V: a diode's voltage changes only about 60 mV for every tenfold change in its current.
+
+**Limitation.** The diode parameters I_S = 10⁻¹⁴ A and n = 1 are assumed, not taken from a datasheet. The voltages depend on them: a tenfold larger I_S would lower each diode voltage by n·V_T·ln 10 ≈ 60 mV, and a real diode's series resistance and temperature change would shift them further.
 
 [Back to home](index.md)
