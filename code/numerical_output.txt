@@ -1,0 +1,29 @@
+Two-diode circuit: VS = 5 V, R1 = R2 = 1000 ohm, IS = 1e-14 A, n = 1, VT = 0.02585 V
+
+Finite-difference check at x0 = (0.7, 0.6) V, h = 1e-6 V
+hand Jacobian (A/V):
+ [[-0.22480843  0.001     ]
+ [ 0.001      -0.00565453]]
+finite-difference Jacobian (A/V):
+ [[-0.22481274  0.001     ]
+ [ 0.001      -0.00565462]]
+max difference: 4.31e-06 A/V
+
+Newton iteration table
+ k |    V1 (V)     |    V2 (V)     | max|f| (A) | ||dx|| (V)
+ 0 | 0.7000000000 | 0.6000000000 | 1.56e-03 |     -
+ 1 | 0.6930410882 | 0.5951758223 | 1.91e-04 | 8.47e-03
+ 2 | 0.6919273989 | 0.5945414415 | 4.03e-06 | 1.28e-03
+ 3 | 0.6919029384 | 0.5945300586 | 1.89e-09 | 2.70e-05
+ 4 | 0.6919029269 | 0.5945300542 | 4.20e-16 | 1.23e-08
+ 5 | 0.6919029269 | 0.5945300542 | 3.70e-18 | 2.66e-15
+
+Result: V1 = 0.691903 V, V2 = 0.594530 V after 5 iterations
+current in R1 = 4.3081 mA, current in R2 = 0.0974 mA
+
+Independent check: bisection on the reduced equation g(V2) = 0, bracket [0, 0.7] V
+bisection: V1 = 0.691903 V, V2 = 0.594530 V
+agreement with Newton: |dV1| = 1.9e-13 V, |dV2| = 4.0e-14 V
+KCL check: I(R1) - I(D1) - I(D2) = 3.7e-18 A
+
+figure saved: figures/newton_convergence.png
