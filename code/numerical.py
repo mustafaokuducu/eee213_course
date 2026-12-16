@@ -79,6 +79,10 @@ if not converged:
 V1, V2 = x
 print(f"\nResult: V1 = {V1:.6f} V, V2 = {V2:.6f} V after {k} iterations")
 print(f"current in R1 = {(VS - V1) / R1 * 1e3:.4f} mA, current in R2 = {(V1 - V2) / R2 * 1e3:.4f} mA")
+print(f"current in D1 = {diode(V1) * 1e3:.4f} mA, current in D2 = {diode(V2) * 1e3:.4f} mA, "
+      f"V1 - V2 = {V1 - V2:.4f} V")
+print(f"diode voltage change for a tenfold change in current or I_S: n*VT*ln(10) = "
+      f"{n * VT * np.log(10) * 1e3:.1f} mV")
 
 # ---------- check 2 (independent): bisection on a reduced equation ----------
 # From KCL at node 2: V1 = V2 + R2*diode(V2). Put this into KCL at node 1:

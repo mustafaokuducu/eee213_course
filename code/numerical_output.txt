@@ -20,6 +20,8 @@ Newton iteration table
 
 Result: V1 = 0.691903 V, V2 = 0.594530 V after 5 iterations
 current in R1 = 4.3081 mA, current in R2 = 0.0974 mA
+current in D1 = 4.2107 mA, current in D2 = 0.0974 mA, V1 - V2 = 0.0974 V
+diode voltage change for a tenfold change in current or I_S: n*VT*ln(10) = 59.5 mV
 
 Independent check: bisection on the reduced equation g(V2) = 0, bracket [0, 0.7] V
 bisection: V1 = 0.691903 V, V2 = 0.594530 V

@@ -1,0 +1,47 @@
+file: 3649 rows, 21 columns, 176 countries, years 2000-2020
+exact duplicate rows: 0
+columns with more than 50 % missing (not used): Financial flows to developing countries (US $) 57 %, Renewables (% equivalent primary energy) 59 %
+countries with target = 0 in every year (removed): ['Tuvalu'], 21 rows; 3628 rows left
+after removing rows with a missing value: 3007 rows, 154 countries
+target: mean 26270, median 12650, max 262586 kWh/person
+
+split (seed 42): training 2412 rows / 123 countries, test 595 rows / 31 countries
+test countries: Bahrain, Belarus, Benin, Botswana, Brazil, Colombia, Comoros, Costa Rica, Djibouti, Eritrea, Ethiopia, Guatemala, Iraq, Ireland, Israel, Liberia, Mali, Malta, Mozambique, Myanmar, Nauru, Oman, Paraguay, Qatar, Saudi Arabia, Switzerland, Tajikistan, Trinidad and Tobago, Turkey, United Kingdom, Zambia
+
+Results (MAE in kWh/person; CV = 5-fold grouped by country on training rows; test set used once)
+model                    | best hyperparameters             | CV MAE mean +- sd | test MAE
+Dummy (training mean)    | none                             |   21816 +-  3232 |   32281
+Polynomial regression    | degree=1                         |   10467 +-  1140 |   22929
+k-nearest neighbours     | n_neighbors=80                   |    9633 +-  2006 |   20377
+Random forest            | max_depth=4, min_samples_leaf=5  |    9566 +-  1609 |   14966
+
+chosen model (lowest CV MAE): Random forest
+chosen model test MAE is 54 % lower than the dummy's
+
+Learning curve (chosen model): rows | training MAE | validation MAE (kWh/person)
+    191 |    1021 |   11168
+    536 |    2580 |   10821
+    881 |    3065 |   10841
+   1226 |    4527 |   10590
+   1571 |    4391 |   10068
+   1916 |    5028 |    9595
+
+Residuals on test set (true - predicted, kWh/person):
+  median -731, mean 5010
+  largest under-predictions (mean over years):
+    Trinidad and Tobago: 91911
+    Qatar: 71902
+    Bahrain: 66140
+  share of total absolute test error from these 3 countries: 52 %
+  test MAE without these 3 countries: 8048 kWh/person
+
+Permutation importance (increase in test MAE when one feature is shuffled, 10 repeats):
+  GDP per person (US$)           17929 +-  1201 kWh/person
+  Renewable share (%)             9189 +-   507 kWh/person
+  Clean cooking fuels (%)         5607 +-   209 kWh/person
+  Access to electricity (%)        379 +-    18 kWh/person
+  Latitude (deg)                   364 +-   105 kWh/person
+  Low-carbon electricity (%)       220 +-    49 kWh/person
+  Year                              10 +-     9 kWh/person
+
+figures saved: figures/model_learning_curve.png, model_residuals.png, model_importance.png
