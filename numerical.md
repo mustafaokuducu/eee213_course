@@ -69,7 +69,7 @@ Newton iteration table, as printed by the script:
 
 ![Newton convergence](figures/newton_convergence.png)
 
-*Figure 1. Largest residual max|f| (A, log scale) against Newton iteration k for the two-diode circuit, starting from (0.7, 0.6) V. The residual falls from 1.6 × 10⁻³ A to 4 × 10⁻¹⁶ A in 4 iterations, and from iteration 2 the exponent roughly doubles each step: quadratic convergence.*
+*Figure 1. Largest residual max|f| (A, log scale) against Newton iteration k for the two-diode circuit, starting from (0.7, 0.6) V. The residual falls from 1.56 × 10⁻³ A to 4.20 × 10⁻¹⁶ A in 4 iterations, and from iteration 2 the exponent roughly doubles each step: quadratic convergence.*
 
 ## 5. Verification
 
@@ -87,8 +87,8 @@ KCL at node 1 with the Newton result: I(R1) − I(D1) − I(D2) = 3.7 × 10⁻¹
 
 ## 6. Interpretation
 
-**Physical meaning.** Diode D1 holds node 1 at 0.69 V, the usual forward voltage of a silicon junction. Of the 4.31 mA that flows through R1, 4.21 mA goes through D1 and only 0.097 mA reaches R2 and D2. D2 therefore sits about 0.1 V lower, at 0.59 V: a diode's voltage changes only about 60 mV for every tenfold change in its current.
+**Physical meaning.** Diode D1 holds node 1 at 0.691903 V, the usual forward voltage of a silicon junction. Of the 4.3081 mA that flows through R1, 4.2107 mA goes through D1 and only 0.0974 mA reaches R2 and D2. D2 therefore sits 0.0974 V lower, at 0.594530 V: a diode's voltage changes by only n·V_T·ln 10 = 59.5 mV for every tenfold change in its current.
 
-**Limitation.** The diode parameters I_S = 10⁻¹⁴ A and n = 1 are assumed, not taken from a datasheet. The voltages depend on them: a tenfold larger I_S would lower each diode voltage by n·V_T·ln 10 ≈ 60 mV, and a real diode's series resistance and temperature change would shift them further.
+**Limitation.** The diode parameters I_S = 10⁻¹⁴ A and n = 1 are assumed, not taken from a datasheet. The voltages depend on them: a tenfold larger I_S would lower each diode voltage by n·V_T·ln 10 = 59.5 mV, and a real diode's series resistance and temperature change would shift them further.
 
 [Back to home](index.md)
