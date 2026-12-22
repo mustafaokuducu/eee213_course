@@ -1,0 +1,9 @@
+title: EEE213 Term Project
+author: Mustafa Okuducu
+baseurl: /eee213_course
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

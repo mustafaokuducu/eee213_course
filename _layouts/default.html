@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }} — {{ site.author }}{% else %}{{ page.title | default: site.title }} — {{ site.author }}{% endif %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header{% if page.url == '/' %} is-home{% endif %}">
+    <nav class="nav">
+      <a class="brand" href="{{ '/' | relative_url }}">EEE213 · Term project</a>
+      <div class="nav-links">
+        <a href="{{ '/numerical.html' | relative_url }}"{% if page.url == '/numerical.html' %} class="active"{% endif %}>Numerical</a>
+        <a href="{{ '/model.html' | relative_url }}"{% if page.url == '/model.html' %} class="active"{% endif %}>Model</a>
+        <a href="{{ '/presentation.html' | relative_url }}"{% if page.url == '/presentation.html' %} class="active"{% endif %}>Slides</a>
+        <a href="{{ '/code.html' | relative_url }}"{% if page.url == '/code.html' %} class="active"{% endif %}>Code</a>
+      </div>
+    </nav>
+    {% if page.url == "/" %}
+    <div class="hero">
+      <p class="hero-kicker">EEE213 Scientific Programming · İzmir Kâtip Çelebi University · Fall 2026</p>
+      <h1 class="hero-title">Mustafa Okuducu</h1>
+      <p class="hero-sub">Newton's method on a diode circuit · three machine-learning models on global energy data</p>
+    </div>
+    {% endif %}
+  </header>
+  <div class="stripe"></div>
+
+  <main class="content{% if page.url == '/' %} home{% endif %}">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <span>Mustafa Okuducu · EEE213 term project</span>
+    <a href="https://github.com/mustafaokuducu/eee213_course">Source code on GitHub</a>
+  </footer>
+</body>
+</html>

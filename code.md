@@ -13,7 +13,7 @@ python code/model.py
 | Script | What it prints | Output file | Figures |
 |---|---|---|---|
 | `code/numerical.py` | Finite-difference check, Newton iteration table, result, bisection check | `code/numerical_output.txt` | `figures/newton_convergence.png` |
-| `code/model.py` | Data checks, split, results table, learning curve, residuals, permutation importance | `code/model_output.txt` | `figures/model_learning_curve.png`, `figures/model_residuals.png`, `figures/model_importance.png` |
+| `code/model.py` | Data checks, split, results table, learning curve, residuals, permutation importance | `code/model_output.txt` | `figures/model_comparison.png`, `figures/model_learning_curve.png`, `figures/model_residuals.png`, `figures/model_importance.png` |
 
 `code/model.py` takes about 30 s. Random seed: 42, set as `SEED = 42` at the top of `code/model.py`; `code/numerical.py` uses no random numbers.
 

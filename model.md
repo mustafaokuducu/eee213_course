@@ -58,6 +58,10 @@ The model is chosen by cross-validation; the test set is used **once**, after al
 | k-nearest neighbours | k = 80 | 9633 ± 2006 | 20377 |
 | **Random forest** | max depth = 4, min samples per leaf = 5 | **9566 ± 1609** | **14966** |
 
+![Model comparison](figures/model_comparison.png)
+
+*Figure 1. Cross-validated MAE (light bars, training countries) and test MAE (dark bars, 31 unseen countries) in kWh/person for the dummy and the three models. The random forest has the lowest test MAE, 14966 kWh/person, against 32281 for the dummy.*
+
 **Chosen model: random forest** — the lowest cross-validation MAE. Its test MAE is 54 % lower than the dummy's. Polynomial regression chose degree 1: with seven features, the curved terms of degree 2 and 3 did not improve the cross-validated error.
 
 The test MAE is higher than the CV MAE for every model, including the dummy, because the 31 test countries include three of the largest energy users in the data (see the residuals below).
@@ -66,15 +70,15 @@ The test MAE is higher than the CV MAE for every model, including the dummy, bec
 
 ![Learning curve](figures/model_learning_curve.png)
 
-*Figure 1. Training and validation MAE (kWh/person) of the random forest against the number of training rows, 5-fold cross-validation grouped by country. At 1916 rows the training MAE is 5028 kWh/person and the validation MAE 9595 kWh/person; the validation error is still falling (from 11168 kWh/person at 191 rows), so the model is limited by variance and more countries would help.*
+*Figure 2. Training and validation MAE (kWh/person) of the random forest against the number of training rows, 5-fold cross-validation grouped by country. At 1916 rows the training MAE is 5028 kWh/person and the validation MAE 9595 kWh/person; the validation error is still falling (from 11168 kWh/person at 191 rows), so the model is limited by variance and more countries would help.*
 
 ![Residuals](figures/model_residuals.png)
 
-*Figure 2. Residuals (true − predicted, kWh/person) of the random forest on the 595 test rows against the predicted value. The median residual is −731 kWh/person, but Trinidad and Tobago, Qatar and Bahrain are under-predicted by 91911, 71902 and 66140 kWh/person on average and cause 52 % of the total test error; without them the test MAE is 8048 kWh/person.*
+*Figure 3. Residuals (true − predicted, kWh/person) of the random forest on the 595 test rows against the predicted value. The median residual is −731 kWh/person, but Trinidad and Tobago, Qatar and Bahrain are under-predicted by 91911, 71902 and 66140 kWh/person on average and cause 52 % of the total test error; without them the test MAE is 8048 kWh/person.*
 
 ![Permutation importance](figures/model_importance.png)
 
-*Figure 3. Permutation importance on the test set: increase in test MAE (kWh/person) when one feature is shuffled, mean ± sd over 10 repeats. GDP per person dominates (17929 kWh/person), followed by the renewable share (9189) and access to clean cooking fuels (5607); year adds almost nothing (10).*
+*Figure 4. Permutation importance on the test set: increase in test MAE (kWh/person) when one feature is shuffled, mean ± sd over 10 repeats. GDP per person dominates (17929 kWh/person), followed by the renewable share (9189) and access to clean cooking fuels (5607); year adds almost nothing (10).*
 
 ## 7. Interpretation and limitation
 
