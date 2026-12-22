@@ -151,6 +151,30 @@ def style(ax):
 
 
 fig, ax = plt.subplots(figsize=(7, 4.5), dpi=150)
+labels = ["Dummy (mean)", "Polynomial regression", "k-nearest neighbours", "Random forest"]
+tests = [f["test"] for f in fitted.values()]
+cvs = [f["cv"] for f in fitted.values()]
+ypos = np.arange(len(labels))[::-1]
+ax.barh(ypos + 0.18, cvs, height=0.34, color="#9FB7CF")
+ax.barh(ypos - 0.18, tests, height=0.34, color=["#888888", "#003B6F", "#003B6F", "#005F6A"])
+for y0, v in zip(ypos, tests):
+    ax.text(v + 400, y0 - 0.18, f"{v:.0f}", va="center", fontsize=10)
+ax.set_yticks(ypos)
+ax.set_yticklabels(labels)
+ax.set_xlim(0, max(tests) * 1.15)
+ax.set_xlabel("Mean absolute error (kWh/person) - shorter is better")
+from matplotlib.patches import Patch
+ax.legend(handles=[Patch(color="#9FB7CF", label="CV MAE (training)"),
+                   Patch(color="#003B6F", label="Test MAE (31 unseen countries)"),
+                   Patch(color="#005F6A", label="Chosen model (test)")],
+          frameon=False, fontsize=9, ncol=3, loc="lower center", bbox_to_anchor=(0.4, 1.0))
+for s in ("top", "right"):
+    ax.spines[s].set_visible(False)
+fig.tight_layout()
+fig.savefig("figures/model_comparison.png")
+plt.close(fig)
+
+fig, ax = plt.subplots(figsize=(7, 4.5), dpi=150)
 ax.plot(sizes, tr_mae, marker="o", ms=8, lw=2, color=BLUE, label="Training MAE")
 ax.plot(sizes, va_mae, marker="o", ms=8, lw=2, color=ORANGE, label="Validation MAE (5-fold, by country)")
 ax.set_xlabel("Training rows used")
@@ -185,4 +209,4 @@ for s in ("top", "right"):
 fig.tight_layout()
 fig.savefig("figures/model_importance.png")
 plt.close(fig)
-print("\nfigures saved: figures/model_learning_curve.png, model_residuals.png, model_importance.png")
+print("\nfigures saved: figures/model_comparison.png, model_learning_curve.png, model_residuals.png, model_importance.png")

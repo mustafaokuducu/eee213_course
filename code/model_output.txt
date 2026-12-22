@@ -44,4 +44,4 @@ Permutation importance (increase in test MAE when one feature is shuffled, 10 re
   Low-carbon electricity (%)       220 +-    49 kWh/person
   Year                              10 +-     9 kWh/person
 
-figures saved: figures/model_learning_curve.png, model_residuals.png, model_importance.png
+figures saved: figures/model_comparison.png, model_learning_curve.png, model_residuals.png, model_importance.png
