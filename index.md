@@ -13,7 +13,7 @@ title: EEE213 Term Project
         <div class="stat"><span class="stat-value">5</span><span class="stat-label">Newton iterations</span></div>
         <div class="stat"><span class="stat-value">1.9e-13 V</span><span class="stat-label">bisection agreement</span></div>
       </div>
-      <p><strong>Abstract.</strong> A 5 V source feeds two silicon diodes through two 1 kΩ resistors; the node voltages follow from two non-linear Kirchhoff current-law equations. Newton's method with a hand-derived 2×2 Jacobian, started at (0.7, 0.6) V, converges quadratically in 5 iterations to V1 = 0.691903 V and V2 = 0.594530 V. A finite-difference check confirms the Jacobian within 4.31 × 10⁻⁶ A/V, and bisection on a reduced equation agrees within 1.9 × 10⁻¹³ V. Limitation: the diode parameters are assumed, not measured.</p>
+      <p><strong>Abstract.</strong> A 5 V source feeds two silicon diodes through two 1 kΩ resistors; the node voltages follow from two non-linear Kirchhoff current-law equations. Newton's method with an analytical 2×2 Jacobian, started at (0.7, 0.6) V, converges quadratically in 5 iterations to V1 = 0.691903 V and V2 = 0.594530 V. A finite-difference check confirms the Jacobian within 4.31 × 10⁻⁶ A/V, and bisection on a reduced equation agrees within 1.9 × 10⁻¹³ V. Limitation: the diode parameters are assumed, not measured.</p>
       <a class="button" href="numerical.html">Open the numerical page →</a>
     </div>
   </section>

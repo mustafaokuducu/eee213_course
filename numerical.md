@@ -35,12 +35,14 @@ Kirchhoff's current law at each node. Every term is a current in A (voltages in 
 
 The residuals f1 and f2 are in A: they are the current that is not yet balanced at each node for trial values of V1 and V2.
 
-**Jacobian (derived by hand)**, with g(V) = (I_S/(n·V_T))·exp(V/(n·V_T)) in A/V:
+**Jacobian (analytical)**, with g(V) = (I_S/(n·V_T))·exp(V/(n·V_T)) in A/V:
 
 | | ∂/∂V1 | ∂/∂V2 |
 |---|---|---|
 | f1 | −1/R1 − 1/R2 − g(V1) | 1/R2 |
 | f2 | 1/R2 | −1/R2 − g(V2) |
+
+Derivation: a resistor term V/R has the derivative 1/R, and the diode term I_S·(exp(V/(n·V_T)) − 1) has the derivative g(V) by the chain rule. Differentiating f1 and f2 term by term gives the four entries.
 
 Every entry has the unit A/V (siemens).
 
@@ -48,7 +50,7 @@ Every entry has the unit A/V (siemens).
 
 - **Algorithm:** Newton's method for a system. At each step solve J·Δx = −f with `np.linalg.solve`, then x ← x + Δx, where x = (V1, V2).
 - **Starting value:** x0 = (0.7, 0.6) V, a typical forward voltage of a silicon diode.
-- **Convergence criterion:** stop when max|f_i| < 10⁻¹⁰ A **and** ‖Δx‖ < 10⁻¹⁰ V; stop with a reported failure after 50 iterations.
+- **Convergence criterion:** stop when the largest residual (absolute value of f1, f2) < 10⁻¹⁰ A **and** ‖Δx‖ < 10⁻¹⁰ V; stop with a reported failure after 50 iterations.
 
 Script: `code/numerical.py` — run with `python code/numerical.py` from the repository folder. Full output: [`code/numerical_output.txt`](code/numerical_output.txt).
 
@@ -69,11 +71,11 @@ Newton iteration table, as printed by the script:
 
 ![Newton convergence](figures/newton_convergence.png)
 
-*Figure 1. Largest residual max|f| (A, log scale) against Newton iteration k for the two-diode circuit, starting from (0.7, 0.6) V. The residual falls from 1.56 × 10⁻³ A to 4.20 × 10⁻¹⁶ A in 4 iterations, and from iteration 2 the exponent roughly doubles each step: quadratic convergence.*
+*Figure 1. Largest absolute residual (A, log scale) against Newton iteration k for the two-diode circuit, starting from (0.7, 0.6) V. The residual falls from 1.56 × 10⁻³ A to 4.20 × 10⁻¹⁶ A in 4 iterations, and from iteration 2 the exponent roughly doubles each step: quadratic convergence.*
 
 ## 5. Verification
 
-**Finite-difference check** at x0 = (0.7, 0.6) V with h = 10⁻⁶ V: the largest difference between the hand-derived Jacobian and the finite-difference Jacobian is **4.31 × 10⁻⁶ A/V**, of the order of h, so every Jacobian entry is confirmed (a wrong entry would give a difference of order 10⁻³ A/V or more).
+**Finite-difference check** at x0 = (0.7, 0.6) V with h = 10⁻⁶ V: the largest difference between the analytical Jacobian and the finite-difference Jacobian is **4.31 × 10⁻⁶ A/V**, of the order of h, so every Jacobian entry is confirmed (a wrong entry would give a difference of order 10⁻³ A/V or more).
 
 **Independent check: bisection on a reduced equation.** KCL at node 2 gives V1 = V2 + R2·I_S·(exp(V2/(n·V_T)) − 1). Substituting into KCL at node 1 leaves one equation g(V2) = 0 in one unknown, solved by bisection on [0, 0.7] V. Bisection uses no Jacobian and no Newton step.
 

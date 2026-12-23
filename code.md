@@ -25,11 +25,11 @@ The Week 9 and Week 10 lab scripts are kept in `lab/` (`lab/w09.py`, `lab/w10_po
 
 [2] P. Tüfekci and H. Kaya, "Combined Cycle Power Plant," UCI Machine Learning Repository, 2014, doi: 10.24432/C5002N.
 
-[3] A. S. Sedra and K. C. Smith, *Microelectronic Circuits*, 7th ed. New York, NY, USA: Oxford University Press, 2015.
+[3] A. S. Sedra and K. C. Smith, <cite>Microelectronic Circuits</cite>, 7th ed. New York, NY, USA: Oxford University Press, 2015.
 
-[4] T. Hastie, R. Tibshirani, and J. Friedman, *The Elements of Statistical Learning*, 2nd ed. New York, NY, USA: Springer, 2009.
+[4] T. Hastie, R. Tibshirani, and J. Friedman, <cite>The Elements of Statistical Learning</cite>, 2nd ed. New York, NY, USA: Springer, 2009.
 
-[5] L. Breiman, "Random forests," *Machine Learning*, vol. 45, no. 1, pp. 5–32, 2001.
+[5] L. Breiman, "Random forests," <cite>Machine Learning</cite>, vol. 45, no. 1, pp. 5–32, 2001.
 
 [6] F. Pedregosa *et al.*, "Scikit-learn: Machine learning in Python," *Journal of Machine Learning Research*, vol. 12, pp. 2825–2830, 2011.
 
@@ -37,7 +37,7 @@ The Week 9 and Week 10 lab scripts are kept in `lab/` (`lab/w09.py`, `lab/w10_po
 
 ## AI-use statement
 
-- **Tool and date:** Claude (Anthropic), chat assistant, 25 November – 17 December 2026.
-- **Purpose:** explaining the assignments and concepts, writing the scripts and drafting the site pages and form answers.
-- **What was used:** the scripts `lab/w09.py`, `lab/w10_poly.py`, `lab/w10_figures.py`, `code/numerical.py` and `code/model.py`; the first drafts of every page of this site; the Week 10 slides. The choice of method #2 and of the dataset, which I downloaded from Kaggle, are mine.
+- **Tool and date:** Claude (Anthropic), chat assistant, 25 November – 23 December 2026.
+- **Purpose:** explaining the assignments and concepts, writing the scripts, drafting the site pages, the site design, the form answers and the video script.
+- **What was used:** the scripts `lab/w09.py`, `lab/w10_poly.py`, `lab/w10_figures.py`, `code/numerical.py` and `code/model.py`; the first drafts of every page of this site; the site design; the Week 10 slides; the video script. The choice of method #2 and of the dataset, which I downloaded from Kaggle, are mine.
 - **How it was checked:** I ran every script on my own computer and compared the printed numbers with the site; the numerical result was confirmed by a finite-difference check of the Jacobian and by bisection, a different method; the model results were checked with a fresh clone of the repository.

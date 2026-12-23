@@ -25,7 +25,7 @@ def diode(v):
 
 
 def diode_slope(v):
-    """d(diode current)/dv (A/V), derived by hand."""
+    """d(diode current)/dv (A/V), analytical."""
     return IS / (n * VT) * np.exp(v / (n * VT))
 
 
@@ -38,7 +38,7 @@ def F(x):
 
 
 def J(x):
-    """Jacobian (A/V), derived by hand."""
+    """Jacobian (A/V), analytical."""
     v1, v2 = x
     return np.array([[-1 / R1 - 1 / R2 - diode_slope(v1), 1 / R2],
                      [1 / R2, -1 / R2 - diode_slope(v2)]])
